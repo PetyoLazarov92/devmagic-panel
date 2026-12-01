@@ -35,7 +35,7 @@ jobs:
         id: name
         run: echo "name=v$(node -p "require('./package.json').version")-dev.$(git rev-parse --short=7 HEAD)" >> "$GITHUB_OUTPUT"
       - run: npm run package -- --out "$RUNNER_TEMP/out" --name "${{ steps.name.outputs.name }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-package
           path: ${{ runner.temp }}/out/
@@ -46,7 +46,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: release-package
           path: ${{ runner.temp }}/package
@@ -73,7 +73,7 @@ jobs:
             throw "ISCC failed with $code"
           }
           Get-ChildItem "$env:RUNNER_TEMP\setup" | Format-Table Name, Length -AutoSize
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: devmagic-panel-setup
           path: ${{ runner.temp }}/setup/*.exe
