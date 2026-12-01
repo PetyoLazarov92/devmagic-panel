@@ -13,11 +13,11 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.4.0",
+    "@anthropic-ai/sdk": "1.14.0",
     "@devmagic-panel/shared": "*",
     "@fastify/cookie": "^11.1.5",
     "@fastify/static": "^10.1.10",
-    "@fastify/websocket": "^11.3.6",
+    "@fastify/websocket": "^11.3.7",
     "@modelcontextprotocol/sdk": "1.32.2",
     "fastify": "^5.12.8",
     "zod": "4.6.7"
